@@ -1,0 +1,8 @@
+﻿historia,criterios,casos_planeados,iteraciones,cobertura_%,pruebas_pasan,pruebas_fallan
+HU-01,5,6,3,75.0,18,1
+HU-02,5,33,3,67.0,11,2
+HU-03,3,31,3,43.0,0,5
+HU-04,5,25,3,62.0,14,1
+HU-05,6,19,3,70.0,1,17
+HU-06,3,25,3,74.0,6,7
+HU-07,4,10,3,53.0,0,14

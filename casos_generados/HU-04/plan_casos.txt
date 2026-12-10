@@ -1,0 +1,25 @@
+1. Verificar que asignar a la tarea T1 el responsable "  Ana López  " guarda "Ana López" sin espacios al inicio ni al final (CA1).
+2. Verificar que asignar el responsable "Juan  Pérez" conserva el espacio interno y guarda "Juan  Pérez" sin cambios (CA1).
+3. Verificar que asignar el responsable con tabulaciones o saltos de línea al inicio y al final ("\tMaría\n") los elimina y guarda "María" (CA1).
+4. Verificar que asignar el responsable "A" de un solo carácter se acepta y se guarda como "A" (CA1, valor límite).
+5. Verificar que asignar un nombre de 255 caracteres se guarda completo, y que uno de 256 caracteres se rechaza o se trunca según la especificación (CA1, CA2, valor límite).
+6. Verificar que asignar el responsable "" (cadena vacía) a T1 se rechaza, muestra error y la tarea conserva su responsable anterior (CA2).
+7. Verificar que asignar el responsable "   " (solo espacios) se rechaza, muestra error y no modifica la tarea (CA2).
+8. Verificar que asignar el responsable "\t\n " (solo espacios en blanco distintos) se rechaza como nombre vacío (CA2).
+9. Verificar que asignar el responsable null a T1 se rechaza con error controlado y no lanza excepción no tratada (CA2).
+10. Verificar que asignar el responsable undefined o ausente en la petición se rechaza con error de validación (CA2).
+11. Verificar que reasignar T1 de "Ana" a "Luis" deja a "Luis" como único responsable y "Ana" ya no aparece en la tarea (CA3).
+12. Verificar que reasignar T1 de "Ana" a "Ana" (mismo nombre) mantiene un único responsable "Ana" sin duplicados (CA3).
+13. Verificar que reasignar T1 de "Ana" a "  Luis  " reemplaza a Ana por "Luis" sin espacios (CA1, CA3).
+14. Verificar que tras una reasignación fallida por nombre vacío, el responsable anterior "Ana" se mantiene (CA2, CA3).
+15. Verificar que asignar responsable a la tarea con ID inexistente 9999 devuelve error "tarea no encontrada" y no crea ninguna tarea nueva (CA4).
+16. Verificar que asignar responsable a un ID de tarea 0 o negativo (-1) devuelve error de tarea no existente (CA4, valor límite).
+17. Verificar que asignar responsable a un ID con formato no válido ("abc" o null) devuelve error controlado (CA4, entrada inválida).
+18. Verificar que asignar responsable a una tarea eliminada previamente informa error de tarea no existente (CA4, estado inesperado).
+19. Verificar que asignar responsable a una tarea en estado "terminada" se rechaza, informa error y el responsable anterior no cambia (CA5).
+20. Verificar que reasignar el responsable de una tarea que pasa a "terminada" después de haber sido asignada se rechaza y conserva el responsable original (CA3, CA5).
+21. Verificar que asignar responsable a una tarea que está en estado "en progreso" se permite y guarda el nombre (CA5, control negativo).
+22. Verificar que asignar responsable a una tarea recién creada sin responsable previo se guarda correctamente (CA3, estado inicial).
+23. Verificar que al reasignar una tarea se conserva el resto de sus datos (título, descripción, estado) sin modificaciones (CA3).
+24. Verificar que el nombre guardado distingue mayúsculas y minúsculas: asignar "ana" y luego consultar devuelve "ana", no "Ana" (CA1).
+25. Verificar que asignar un nombre con caracteres especiales o Unicode ("José Ñandú-O'Neil") se guarda sin alteración salvo espacios sobrantes (CA1).

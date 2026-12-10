@@ -6,6 +6,12 @@ guarda los resultados en resultados/comparacion.json.
 
 Uso:
     python -m src.evaluar [--repeticiones N]
+    python -m src.evaluar --sin-retroalimentacion [--repeticiones N]
+
+La primera forma corre el agente con el ciclo completo (hasta 3 iteraciones)
+y guarda resultados/comparacion.json. La segunda corre la configuración sin
+retroalimentación (1 iteración) y guarda resultados/sin_retroalimentacion.json,
+sin tocar comparacion.json.
 """
 import argparse
 import json
@@ -15,6 +21,13 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+
+# Permite ejecutar `python -m src.evaluar` desde la raíz del proyecto:
+# el paquete `agente` vive en src/.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+ITERACIONES_CON_RETROALIMENTACION = 3
+ITERACIONES_SIN_RETROALIMENTACION = 1
 
 # Historias de usuario del caso de estudio
 HISTORIAS = {
@@ -88,11 +101,11 @@ def medir_cobertura_base() -> float:
     return round(datos["totals"]["percent_covered"], 2)
 
 
-def ejecutar_agente_sobre_historia(historia: str) -> dict:
-    """Ejecuta el agente completo sobre una historia y retorna métricas."""
+def ejecutar_agente_sobre_historia(historia: str, max_iteraciones: int) -> dict:
+    """Ejecuta el agente sobre una historia y retorna métricas."""
     from agente.grafo import ejecutar_sobre_historia
     inicio = time.time()
-    estado = ejecutar_sobre_historia(historia)
+    estado = ejecutar_sobre_historia(historia, max_iteraciones=max_iteraciones)
     duracion = round(time.time() - inicio, 1)
     return {
         "cobertura": estado.get("cobertura", 0),
@@ -102,12 +115,52 @@ def ejecutar_agente_sobre_historia(historia: str) -> dict:
     }
 
 
+def correr_sin_retroalimentacion(repeticiones: int) -> None:
+    """Corre el agente con 1 iteración por historia y guarda sin_retroalimentacion.json."""
+    print("\n=== Configuración sin retroalimentación (1 iteración) ===\n")
+    resultados = {
+        "fecha": datetime.now().isoformat(),
+        "repeticiones": repeticiones,
+        "iteraciones_maximas": ITERACIONES_SIN_RETROALIMENTACION,
+        "historias": {},
+    }
+    for hu_id, historia in HISTORIAS.items():
+        print(f"\n--- {hu_id} ---")
+        repeticiones_hu = []
+        for rep in range(1, repeticiones + 1):
+            print(f"  Repetición {rep}/{repeticiones}")
+            try:
+                metricas = ejecutar_agente_sobre_historia(historia, ITERACIONES_SIN_RETROALIMENTACION)
+                repeticiones_hu.append(metricas)
+                print(f"  → Cobertura: {metricas['cobertura']}%")
+            except Exception as e:
+                print(f"  → Error: {e}")
+                repeticiones_hu.append({"error": str(e)})
+        coberturas = [r["cobertura"] for r in repeticiones_hu if "cobertura" in r]
+        resultados["historias"][hu_id] = {
+            "repeticiones": repeticiones_hu,
+            "cobertura_min": min(coberturas) if coberturas else None,
+            "cobertura_max": max(coberturas) if coberturas else None,
+            "cobertura_media": round(sum(coberturas) / len(coberturas), 2) if coberturas else None,
+        }
+
+    ruta = Path("resultados") / "sin_retroalimentacion.json"
+    ruta.write_text(json.dumps(resultados, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\nResultados guardados en {ruta}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--repeticiones", type=int, default=3)
+    parser.add_argument("--sin-retroalimentacion", action="store_true",
+                        help="Corre solo la configuración de 1 iteración.")
     args = parser.parse_args()
 
     Path("resultados").mkdir(exist_ok=True)
+
+    if args.sin_retroalimentacion:
+        correr_sin_retroalimentacion(args.repeticiones)
+        return
 
     print("\n=== Evaluación comparativa del agente ===\n")
     print(f"Repeticiones por historia: {args.repeticiones}")
@@ -132,7 +185,7 @@ def main():
         for rep in range(1, args.repeticiones + 1):
             print(f"  Repetición {rep}/{args.repeticiones}")
             try:
-                metricas = ejecutar_agente_sobre_historia(historia)
+                metricas = ejecutar_agente_sobre_historia(historia, ITERACIONES_CON_RETROALIMENTACION)
                 repeticiones_hu.append(metricas)
                 print(f"  → Cobertura: {metricas['cobertura']}% en {metricas['iteraciones']} iter.")
             except Exception as e:

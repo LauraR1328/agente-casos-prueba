@@ -1,0 +1,8 @@
+Historia: HU-03
+Criterios de aceptación: 3
+Casos planeados: 31
+Iteraciones: 3
+Cobertura de líneas: 43.0%
+Pruebas unitarias que pasan: 0
+Pruebas unitarias que fallan: 5
+Nota: las pruebas que fallan deben revisarse manualmente; pueden reflejar un comportamiento que el sistema no implementa.

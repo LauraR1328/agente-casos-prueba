@@ -1,0 +1,10 @@
+1. CA1: Rango 2024-03-01 a 2024-03-07 con tareas que vencen el 2024-03-01 y el 2024-03-07; ambas aparecen en el resultado (extremos incluidos).
+2. CA1: Rango 2024-03-01 a 2024-03-07 con una tarea que vence el 2024-02-29; no aparece en el resultado (justo fuera del límite inferior).
+3. CA1: Rango 2024-03-01 a 2024-03-07 con una tarea que vence el 2024-03-08; no aparece en el resultado (justo fuera del límite superior).
+4. CA1: Rango de un solo día (inicio y fin 2024-03-05) con una tarea que vence ese día; la tarea aparece en el resultado.
+5. CA1: Rango 2024-03-01 a 2024-03-07 con una tarea que vence el 2024-03-07 a las 23:59 y el sistema maneja hora; la tarea aparece en el resultado.
+6. CA1: Rango 2024-03-01 a 2024-03-07 con tareas almacenadas en orden desordenado; el resultado contiene solo las coincidentes, sin duplicados y sin omisiones.
+7. CA1: Rango 2024-02-28 a 2024-03-01 en año bisiesto, con una tarea que vence el 2024-02-29; la tarea aparece en el resultado.
+8. CA1: Rango 2028-02-28 a 2028-03-01 con una tarea que vence el 2028-02-29; la tarea aparece en el resultado.
+9. CA1: Rango 2024-12-30 a 2025-01-02 (cruce de año) con tareas que vencen el 2024-12-31 y el 2025-01-01; ambas aparecen en el resultado.
+10. CA1: Tarea con fecha límite en el día inicial del rango en zona horaria distinta a UTC, c

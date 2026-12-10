@@ -75,13 +75,18 @@ class GestorTareas:
         if tarea.estado == EstadoTarea.TERMINADA:
             raise OperacionNoPermitida("No se puede editar una tarea terminada.")
 
+        # Validar todos los campos antes de cambiar nada: si una validación falla,
+        # la tarea no debe quedar parcialmente modificada (HU-02 CA3).
         if titulo is not None:
             self._validar_titulo(titulo)
+        if fecha_limite is not None:
+            self._validar_fecha(fecha_limite)
+
+        if titulo is not None:
             tarea.titulo = titulo.strip()
         if descripcion is not None:
             tarea.descripcion = descripcion
         if fecha_limite is not None:
-            self._validar_fecha(fecha_limite)
             tarea.fecha_limite = fecha_limite
 
         return tarea

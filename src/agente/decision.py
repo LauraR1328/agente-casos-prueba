@@ -2,13 +2,16 @@
 from .config import UMBRAL_COBERTURA, MAX_ITERACIONES
 
 
-def decidir(estado: dict) -> str:
+def decidir(estado: dict, max_iteraciones: int = MAX_ITERACIONES) -> str:
     """
     Evalúa el estado del ciclo y retorna una de dos cadenas que LangGraph
     usa como nombre de la siguiente arista:
 
     - "continuar": la cobertura no alcanzó el umbral y quedan iteraciones.
     - "terminar": la cobertura alcanzó el umbral o se agotaron las iteraciones.
+
+    `max_iteraciones` permite correr la configuración sin retroalimentación
+    (1 iteración) sin cambiar la constante de config.py.
 
     Lanza ValueError si los valores requeridos no están presentes o son inválidos.
     """
@@ -26,10 +29,10 @@ def decidir(estado: dict) -> str:
         print(f"[Nodo 5] Cobertura {cobertura:.1f}% ≥ umbral {UMBRAL_COBERTURA}% → terminar")
         return "terminar"
 
-    if iteracion >= MAX_ITERACIONES:
-        print(f"[Nodo 5] Iteraciones agotadas ({iteracion}/{MAX_ITERACIONES}) → terminar")
+    if iteracion >= max_iteraciones:
+        print(f"[Nodo 5] Iteraciones agotadas ({iteracion}/{max_iteraciones}) → terminar")
         return "terminar"
 
     print(f"[Nodo 5] Cobertura {cobertura:.1f}% < umbral {UMBRAL_COBERTURA}%, "
-          f"iteración {iteracion}/{MAX_ITERACIONES} → continuar")
+          f"iteración {iteracion}/{max_iteraciones} → continuar")
     return "continuar"

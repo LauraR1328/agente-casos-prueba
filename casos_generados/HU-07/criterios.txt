@@ -1,0 +1,4 @@
+CA1. Devuelve las tareas con fecha límite dentro del rango, incluidos los extremos.
+CA2. Las tareas sin fecha límite no aparecen en el resultado.
+CA3. Si la fecha inicial es posterior a la fecha final, la solicitud se rechaza.
+CA4. Si ninguna tarea coincide con el rango, devuelve una lista vacía.

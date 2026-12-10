@@ -1,0 +1,6 @@
+1. Crear tarea con título "Comprar leche", sin descripción ni fecha límite: se crea con estado "pendiente" y un identificador único no vacío (CA1)
+2. Crear dos tareas con el mismo título válido en secuencia: ambas se crean con identificadores distintos (CA1)
+3. Crear tarea con título vacío "": se rechaza la creación y no se persiste ninguna tarea (CA2)
+4. Crear tarea con título "   " (solo espacios): se rechaza la creación (CA2)
+5. Crear tarea con título compuesto solo por tabulaciones y saltos de línea ("\t\n\t"): se rechaza la creación (CA2)
+6. Crear tarea con título null o ausente en el payload: se rechaza

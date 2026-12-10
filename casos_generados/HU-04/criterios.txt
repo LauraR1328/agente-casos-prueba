@@ -1,0 +1,5 @@
+CA1. El nombre del responsable se guarda sin espacios sobrantes al inicio ni al final.
+CA2. Un nombre vacío o compuesto solo por espacios se rechaza.
+CA3. Al reasignar una tarea, el nuevo responsable reemplaza al anterior.
+CA4. Si la tarea no existe, se informa el error.
+CA5. No se puede asignar responsable a una tarea terminada.

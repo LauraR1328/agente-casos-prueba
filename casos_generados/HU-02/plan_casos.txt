@@ -1,0 +1,33 @@
+1. Editar título con valor válido de 1 carácter y comprobar que la tarea muestra el nuevo título al consultarla de nuevo (CA1).
+2. Editar título con exactamente el máximo de caracteres permitido en creación y verificar que se guarda (CA2).
+3. Editar título con un carácter más que el máximo permitido en creación y verificar que se rechaza (CA2).
+4. Editar título con cadena vacía y verificar que se rechaza con mensaje de error (CA2).
+5. Editar título con solo espacios en blanco y verificar que se rechaza como en creación (CA2).
+6. Editar título con espacios al inicio y al final y verificar que se aplica el mismo recorte que en creación (CA2).
+7. Editar título con valor nulo y verificar que se rechaza (CA2).
+8. Editar título con caracteres especiales, emojis y Unicode válido y verificar que se guarda correctamente (CA1).
+9. Editar la descripción con texto válido y verificar que la tarea refleja el cambio (CA1).
+10. Editar la descripción con cadena vacía y verificar que se borra o se acepta según la regla de creación (CA1, CA2).
+11. Editar la descripción con valor nulo y verificar el comportamiento esperado (CA1).
+12. Editar la descripción con longitud máxima permitida y verificar que se guarda (CA1).
+13. Editar la descripción con un carácter más que el límite y verificar que se rechaza (CA1, CA2).
+14. Editar la fecha límite con una fecha futura válida y verificar que se refleja en la tarea (CA1).
+15. Editar la fecha límite con la fecha de hoy y verificar que se acepta igual que en creación (CA2).
+16. Editar la fecha límite con una fecha anterior a hoy y verificar que se rechaza como en creación (CA2).
+17. Editar la fecha límite con formato inválido (por ejemplo, "31/02/2025") y verificar que se rechaza (CA2).
+18. Editar la fecha límite con texto no numérico y verificar que se rechaza (CA2).
+19. Editar la fecha límite con valor nulo y verificar el comportamiento según la regla de creación (CA2).
+20. Editar título válido y fecha inválida en la misma petición y verificar que el título no cambia (CA3).
+21. Editar título inválido y descripción válida en la misma petición y verificar que la descripción no cambia (CA3).
+22. Forzar un fallo de validación y verificar que título, descripción y fecha conservan sus valores originales al consultar la tarea (CA3).
+23. Editar el título de una tarea con un ID inexistente y verificar que se devuelve error de "tarea no encontrada" (CA4).
+24. Editar una tarea con ID nulo o vacío y verificar que se informa error sin modificar datos (CA4).
+25. Editar una tarea previamente eliminada y verificar que se informa error de no existencia (CA4).
+26. Editar una tarea terminada cambiando solo el título y verificar que se rechaza y el título no cambia (CA5).
+27. Editar una tarea terminada cambiando solo la descripción y verificar que se rechaza (CA5).
+28. Editar una tarea terminada cambiando solo la fecha límite y verificar que se rechaza (CA5).
+29. Marcar una tarea como terminada y, en la misma sesión, intentar editarla inmediatamente y verificar el rechazo (CA5).
+30. Reabrir una tarea terminada y verificar que vuelve a permitir edición (CA5).
+31. Editar título, descripción y fecha a la vez con valores válidos y verificar que los tres cambios se reflejan (CA1).
+32. Editar solo la descripción y verificar que el título y la fecha límite no cambian (CA1).
+33. Realizar dos ediciones consecutivas sobre el mismo campo y verificar que queda el valor de la última (CA1).

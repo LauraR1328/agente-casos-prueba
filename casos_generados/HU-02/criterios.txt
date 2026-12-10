@@ -1,0 +1,5 @@
+CA1. Los cambios en el título, la descripción o la fecha límite quedan reflejados en la tarea.
+CA2. Se aplican las mismas validaciones de título y fecha que al crear una tarea.
+CA3. Si una validación falla, la tarea no cambia.
+CA4. Si la tarea no existe, se informa el error.
+CA5. Una tarea terminada no se puede editar.

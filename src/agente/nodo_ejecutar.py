@@ -37,6 +37,10 @@ def ejecutar_y_medir(estado: dict) -> dict:
         print("[Nodo 4] No hay pruebas generadas que ejecutar — retornando 0%")
         return {**estado, "cobertura": 0.0, "lineas_no_cubiertas": [], "iteracion": iteracion + 1}
 
+    # Borrar el reporte de la corrida anterior para no leer una cobertura vieja
+    # si pytest falla antes de escribir el nuevo.
+    Path("coverage.json").unlink(missing_ok=True)
+
     resultado = subprocess.run(
         [
             sys.executable, "-m", "pytest",

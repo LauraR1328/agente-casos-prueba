@@ -8,6 +8,7 @@ from .nodo_generar_funcional import generar_pruebas_funcionales
 from .nodo_generar_unitario import generar_pruebas_unitarias
 from .nodo_ejecutar import ejecutar_y_medir
 from .decision import decidir
+from .config import MAX_ITERACIONES
 
 
 # LangGraph requiere un TypedDict para el estado
@@ -22,9 +23,11 @@ class EstadoGrafo(TypedDict, total=False):
     iteracion: int
 
 
-def construir_grafo() -> StateGraph:
+def construir_grafo(max_iteraciones: int = MAX_ITERACIONES) -> StateGraph:
     """
     Construye y compila el grafo de estados del agente.
+
+    `max_iteraciones` = 1 corresponde a la configuración sin retroalimentación.
 
     Flujo:
         interpretar → planear → generar_funcional → generar_unitario
@@ -47,9 +50,12 @@ def construir_grafo() -> StateGraph:
     grafo.add_edge("generar_unitario", "ejecutar")
 
     # Arista condicional del nodo 5
+    def decidir_con_limite(estado):
+        return decidir(estado, max_iteraciones)
+
     grafo.add_conditional_edges(
         "ejecutar",
-        decidir,
+        decidir_con_limite,
         {
             "continuar": "planear",   # regresa al nodo 2 con líneas no cubiertas
             "terminar": END,
@@ -59,12 +65,12 @@ def construir_grafo() -> StateGraph:
     return grafo.compile()
 
 
-def ejecutar_sobre_historia(historia: str) -> dict:
+def ejecutar_sobre_historia(historia: str, max_iteraciones: int = MAX_ITERACIONES) -> dict:
     """
     Punto de entrada principal. Ejecuta el agente completo sobre una historia
     de usuario y retorna el estado final con la cobertura alcanzada.
     """
-    agente = construir_grafo()
+    agente = construir_grafo(max_iteraciones)
 
     estado_inicial = {
         "historia": historia,

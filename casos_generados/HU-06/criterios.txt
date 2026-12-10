@@ -1,0 +1,3 @@
+CA1. Devuelve solo las tareas que tienen el estado seleccionado.
+CA2. Si ninguna tarea coincide con el estado, devuelve una lista vacía.
+CA3. Si el estado indicado es desconocido, la solicitud se rechaza.

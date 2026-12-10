@@ -1,0 +1,8 @@
+Historia: HU-07
+Criterios de aceptación: 4
+Casos planeados: 10
+Iteraciones: 3
+Cobertura de líneas: 53.0%
+Pruebas unitarias que pasan: 0
+Pruebas unitarias que fallan: 14
+Nota: las pruebas que fallan deben revisarse manualmente; pueden reflejar un comportamiento que el sistema no implementa.

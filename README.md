@@ -31,15 +31,19 @@ agente-casos-prueba/
 │   │   ├── excepciones.py          # Excepciones del dominio
 │   │   └── __init__.py
 │   ├── ejecutar_hu.py              # Ejecuta el agente sobre una historia específica
-│   └── evaluar.py                  # Evaluación comparativa de las 3 configuraciones
+│   ├── generar_casos.py            # Genera casos para todas las historias de historias/
+│   ├── plan_pruebas.py             # Redacta el plan de pruebas (Word y CSV)
+│   ├── documento_entrega2.py       # Genera el borrador de la Entrega 2 (no ejecutar sobre la versión corregida)
+│   └── evaluar.py                  # Evaluación comparativa (ciclo completo y sin retroalimentación)
 ├── tests/
 │   ├── test_tareas_manual.py       # Pruebas manuales (línea base)
-│   └── agente/
-│       └── test_decision.py        # Pruebas del nodo 5 (sin API)
+│   ├── test_decision.py            # Pruebas del nodo 5 (sin API)
+│   └── test_regresion_hu02.py      # Regresión: HU-02 CA3 (edición sin cambios parciales)
 ├── docs/                           # Documentos del trabajo de grado
 ├── resultados/                     # Archivos JSON con métricas de cada corrida
 ├── .env                            # API key (NO se sube a GitHub)
 ├── .gitignore
+├── LICENSE
 ├── pytest.ini
 └── requirements.txt
 ```
@@ -93,6 +97,14 @@ python -m src.evaluar --repeticiones 3
 
 Los resultados se guardan en `resultados/comparacion.json`.
 
+### Configuración sin retroalimentación (1 iteración)
+
+```bash
+python -m src.evaluar --sin-retroalimentacion --repeticiones 3
+```
+
+Los resultados se guardan en `resultados/sin_retroalimentacion.json` y no modifican `comparacion.json`.
+
 ## Parámetros configurables
 
 Todos están en `src/agente/config.py`:
@@ -101,7 +113,7 @@ Todos están en `src/agente/config.py`:
 |-----------|------------------|-------------|
 | `UMBRAL_COBERTURA` | 80.0 | Porcentaje mínimo para detener el ciclo |
 | `MAX_ITERACIONES` | 3 | Máximo de rondas de generación por historia |
-| `MODELO` | claude-3-5-haiku-20241022 | Modelo de Anthropic que usan los nodos con LLM |
+| `MODELO` | claude-haiku-5-5 | Modelo de Anthropic que usan los nodos con LLM |
 
 ## Metodología
 
