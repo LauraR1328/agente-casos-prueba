@@ -1,0 +1,182 @@
+{
+  "fecha": "2026-12-09T23:24:41.313973",
+  "repeticiones": 3,
+  "iteraciones_maximas": 1,
+  "historias": {
+    "HU-01": {
+      "repeticiones": [
+        {
+          "cobertura": 52.94,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 48,
+          "duracion_seg": 31.0
+        },
+        {
+          "cobertura": 52.94,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 48,
+          "duracion_seg": 43.0
+        },
+        {
+          "cobertura": 52.94,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 48,
+          "duracion_seg": 28.0
+        }
+      ],
+      "cobertura_min": 52.94,
+      "cobertura_max": 52.94,
+      "cobertura_media": 52.94
+    },
+    "HU-02": {
+      "repeticiones": [
+        {
+          "cobertura": 64.71,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 36,
+          "duracion_seg": 45.9
+        },
+        {
+          "cobertura": 67.65,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 33,
+          "duracion_seg": 41.4
+        },
+        {
+          "cobertura": 53.92,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 47,
+          "duracion_seg": 45.3
+        }
+      ],
+      "cobertura_min": 53.92,
+      "cobertura_max": 67.65,
+      "cobertura_media": 62.09
+    },
+    "HU-03": {
+      "repeticiones": [
+        {
+          "cobertura": 58.82,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 42,
+          "duracion_seg": 40.3
+        },
+        {
+          "cobertura": 39.22,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 62,
+          "duracion_seg": 47.3
+        },
+        {
+          "cobertura": 58.82,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 42,
+          "duracion_seg": 41.1
+        }
+      ],
+      "cobertura_min": 39.22,
+      "cobertura_max": 58.82,
+      "cobertura_media": 52.29
+    },
+    "HU-04": {
+      "repeticiones": [
+        {
+          "cobertura": 60.78,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 40,
+          "duracion_seg": 40.8
+        },
+        {
+          "cobertura": 60.78,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 40,
+          "duracion_seg": 38.9
+        },
+        {
+          "cobertura": 62.75,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 38,
+          "duracion_seg": 41.4
+        }
+      ],
+      "cobertura_min": 60.78,
+      "cobertura_max": 62.75,
+      "cobertura_media": 61.44
+    },
+    "HU-05": {
+      "repeticiones": [
+        {
+          "cobertura": 62.75,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 38,
+          "duracion_seg": 37.4
+        },
+        {
+          "cobertura": 60.78,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 40,
+          "duracion_seg": 35.1
+        },
+        {
+          "cobertura": 66.67,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 34,
+          "duracion_seg": 37.0
+        }
+      ],
+      "cobertura_min": 60.78,
+      "cobertura_max": 66.67,
+      "cobertura_media": 63.4
+    },
+    "HU-06": {
+      "repeticiones": [
+        {
+          "cobertura": 71.57,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 29,
+          "duracion_seg": 43.7
+        },
+        {
+          "cobertura": 70.59,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 30,
+          "duracion_seg": 41.1
+        },
+        {
+          "cobertura": 70.59,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 30,
+          "duracion_seg": 42.8
+        }
+      ],
+      "cobertura_min": 70.59,
+      "cobertura_max": 71.57,
+      "cobertura_media": 70.92
+    },
+    "HU-07": {
+      "repeticiones": [
+        {
+          "cobertura": 51.96,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 49,
+          "duracion_seg": 41.6
+        },
+        {
+          "cobertura": 51.96,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 49,
+          "duracion_seg": 37.0
+        },
+        {
+          "cobertura": 51.96,
+          "iteraciones": 1,
+          "lineas_no_cubiertas": 49,
+          "duracion_seg": 36.1
+        }
+      ],
+      "cobertura_min": 51.96,
+      "cobertura_max": 51.96,
+      "cobertura_media": 51.96
+    }
+  }
+}
